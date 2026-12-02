@@ -16,6 +16,7 @@ from inventory_optimizer import (
     calculate_kpis,
 )
 from inventory_optimizer.analysis import STATUS_ORDER
+from inventory_optimizer.prevention_ui import render_prevention
 
 
 ROOT = Path(__file__).resolve().parent
@@ -53,8 +54,9 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .stApp { background: #F4F7FA; }
-      [data-testid="stSidebar"] { background: #102238; }
+      .stApp { background: #EEF0F2; }
+      .stButton button[kind="primary"] { background: #B42332; border-color: #B42332; }
+      [data-testid="stSidebar"] { background: #272C32; }
       [data-testid="stSidebar"] * { color: #F8FAFC; }
       [data-testid="stSidebar"] input,
       [data-testid="stSidebar"] textarea,
@@ -69,7 +71,8 @@ st.markdown(
       [data-testid="stMetricLabel"] { color: #60758A; }
       [data-testid="stMetricValue"] { color: #102238; font-weight: 700; }
       .hero {
-        background: linear-gradient(115deg, #102238 0%, #193B5A 58%, #176B75 100%);
+        background: linear-gradient(115deg, #262B31 0%, #464D55 70%, #A9AFB7 100%);
+        border-top: 3px solid #C5CAD1; border-right: 3px solid #AEB5BE;
         padding: 28px 32px;
         border-radius: 18px;
         color: white;
@@ -235,6 +238,7 @@ metric_columns[4].metric("Margin at risk", format_money(kpis["margin_at_risk"], 
 
 tabs = st.tabs(
     [
+        "Stockout Prevention",
         "Executive View",
         "Reorder Action List",
         "ABC & Working Capital",
@@ -243,6 +247,9 @@ tabs = st.tabs(
 )
 
 with tabs[0]:
+    render_prevention(analyzed, currency)
+
+with tabs[1]:
     st.subheader("Portfolio health")
     st.markdown(
         '<p class="section-note">A management view of service risk, purchasing demand, and the most urgent interventions.</p>',
@@ -381,7 +388,7 @@ with tabs[0]:
         },
     )
 
-with tabs[1]:
+with tabs[2]:
     st.subheader("Reorder action list")
     reorder_data = filtered.loc[filtered["recommended_order_qty"] > 0].copy()
     if reorder_data.empty:
@@ -454,7 +461,7 @@ with tabs[1]:
             type="primary",
         )
 
-with tabs[2]:
+with tabs[3]:
     st.subheader("ABC segmentation and working capital")
     left, right = st.columns([0.85, 1.15])
     with left:
@@ -568,7 +575,7 @@ with tabs[2]:
             },
         )
 
-with tabs[3]:
+with tabs[4]:
     st.subheader("Data quality and model transparency")
     q1, q2, q3, q4 = st.columns(4)
     q1.metric("Rows processed", f"{len(source):,}")

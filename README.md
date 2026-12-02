@@ -24,6 +24,10 @@ Inventory teams often manage reorder decisions in spreadsheets with inconsistent
 3. Where is margin exposed to a projected shortage?
 4. Where is cash tied up above the modeled stock target?
 
+## Stockout prevention workspace
+
+The first tab provides a deterministic risk queue, item inspection, editable purchase quantities and assumed arrival times, cost and shortage comparisons, session-local drafts, review submissions and JSON export of proposal/audit records. It does not execute orders or provide authenticated manager approval. Open inbound quantities without dates are excluded from the scenario timeline. Negative projected balances represent unfilled demand. Warehouse transfers require a future warehouse-level feed.
+
 ## Delivered Capabilities
 
 - CSV upload with schema validation and actionable error messages
@@ -56,7 +60,7 @@ These figures demonstrate the workflow and are not claimed client results.
 ## Application Architecture
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Inventory CSV] --> B[Schema validation]
     B --> C[Optimization engine]
     C --> D[Risk and ABC classification]

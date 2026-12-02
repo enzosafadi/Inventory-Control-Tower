@@ -12,3 +12,10 @@
 - Added client handoff, data dictionary, and Upwork case-study documentation
 - Added a reproducible portfolio preview generated from the calculation engine
 - Added escaped dashboard insight content and currency-consistent tables
+
+
+## 2026-12-02 — Stockout prevention planning workspace
+- Added deterministic receipt scenarios and a prioritized planning workspace.
+- Added session-local draft/review records and audit export; no ERP execution or authenticated approvals.
+- Applied grey/silver styling and red primary actions.
+- Delivery dates remain explicit assumptions; undated inbound is excluded.
